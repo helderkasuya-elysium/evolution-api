@@ -5,6 +5,7 @@ import {
   GroupDescriptionDto,
   GroupInvite,
   GroupJid,
+  GroupLinkCommunityDto,
   GroupPictureDto,
   GroupSendInvite,
   GroupSubjectDto,
@@ -32,6 +33,10 @@ export class GroupController {
 
   public async updateGroupDescription(instance: InstanceDto, update: GroupDescriptionDto) {
     return await this.waMonitor.waInstances[instance.instanceName].updateGroupDescription(update);
+  }
+
+  public async linkCommunity(instance: InstanceDto, data: GroupLinkCommunityDto) {
+    return await this.waMonitor.waInstances[instance.instanceName].linkGroupToCommunity(data);
   }
 
   public async findGroupInfo(instance: InstanceDto, groupJid: GroupJid) {

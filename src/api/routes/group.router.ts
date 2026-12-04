@@ -6,6 +6,7 @@ import {
   GroupDescriptionDto,
   GroupInvite,
   GroupJid,
+  GroupLinkCommunityDto,
   GroupPictureDto,
   GroupSendInvite,
   GroupSubjectDto,
@@ -20,6 +21,7 @@ import {
   getParticipantsSchema,
   groupInviteSchema,
   groupJidSchema,
+  linkCommunitySchema,
   groupSendInviteSchema,
   toggleEphemeralSchema,
   updateGroupDescriptionSchema,
@@ -62,6 +64,16 @@ export class GroupRouter extends RouterBroker {
           schema: updateGroupPictureSchema,
           ClassRef: GroupPictureDto,
           execute: (instance, data) => groupController.updateGroupPicture(instance, data),
+        });
+
+        res.status(HttpStatus.CREATED).json(response);
+      })
+      .post(this.routerPath('linkCommunity'), ...guards, async (req, res) => {
+        const response = await this.groupValidate<GroupLinkCommunityDto>({
+          request: req,
+          schema: linkCommunitySchema,
+          ClassRef: GroupLinkCommunityDto,
+          execute: (instance, data) => groupController.linkCommunity(instance, data),
         });
 
         res.status(HttpStatus.CREATED).json(response);

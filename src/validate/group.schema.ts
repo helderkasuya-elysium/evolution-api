@@ -44,6 +44,17 @@ export const createGroupSchema: JSONSchema7 = {
   ...isNotEmpty('subject', 'description', 'profilePicture'),
 };
 
+export const linkCommunitySchema: JSONSchema7 = {
+  $id: v4(),
+  type: 'object',
+  properties: {
+    groupJid: { type: 'string', pattern: '^[\\d-]+@g.us$' },
+    communityJid: { type: 'string', pattern: '^[\\d-]+@g.us$' },
+  },
+  required: ['groupJid', 'communityJid'],
+  ...isNotEmpty('groupJid', 'communityJid'),
+};
+
 export const groupJidSchema: JSONSchema7 = {
   $id: v4(),
   type: 'object',

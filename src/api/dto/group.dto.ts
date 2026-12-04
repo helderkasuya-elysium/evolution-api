@@ -24,6 +24,12 @@ export class GroupJid {
   groupJid: string;
 }
 
+// Elysium: vincular grupo existente a uma comunidade (Baileys communityLinkGroup)
+export class GroupLinkCommunityDto {
+  groupJid: string;
+  communityJid: string;
+}
+
 export class GetParticipant {
   getParticipants: string;
 }

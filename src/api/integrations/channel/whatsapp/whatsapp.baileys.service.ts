@@ -4350,6 +4350,18 @@ export class BaileysStartupService extends ChannelStartupService {
     }
   }
 
+  // Elysium: vincula um grupo (o número tem que ser admin dele) a uma comunidade (admin dela também)
+  public async linkGroupToCommunity(data: { groupJid: string; communityJid: string }) {
+    try {
+      await this.client.communityLinkGroup(data.groupJid, data.communityJid);
+      const group = await this.client.groupMetadata(data.groupJid);
+      return { linked: group?.linkedParent === data.communityJid, groupJid: data.groupJid, linkedParent: group?.linkedParent ?? null };
+    } catch (error) {
+      this.logger.error(error);
+      throw new BadRequestException('Error linking group to community', error.toString());
+    }
+  }
+
   public async updateGroupPicture(picture: GroupPictureDto) {
     try {
       let pic: WAMediaUpload;
